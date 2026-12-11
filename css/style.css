@@ -641,17 +641,9 @@ body {
 }
 
 .char-card-cj-chi {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  line-height: 1.25;
-}
-
-.char-card-cj-eng {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   font-weight: 500;
   color: var(--accent-amber);
-  letter-spacing: 0.04em;
   line-height: 1.25;
 }
 
@@ -695,8 +687,7 @@ body {
 
 .ruby-output rt.rt-cj {
   color: var(--accent-amber);
-  font-family: var(--font-mono);
-  font-size: 0.45em;
+  font-size: 0.48em;
 }
 
 .ruby-dual-stack {
@@ -716,9 +707,8 @@ body {
 }
 
 .ruby-dual-mid {
-  font-size: 0.43em;
+  font-size: 0.45em;
   color: var(--accent-amber);
-  font-family: var(--font-mono);
   user-select: none;
   white-space: nowrap;
   margin-bottom: 0.15em;

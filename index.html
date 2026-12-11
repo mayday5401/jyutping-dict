@@ -23,7 +23,7 @@
       <div class="controls-bar">
         <div class="mode-radios" role="radiogroup" aria-label="顯示模式" id="lookup-mode-group">
           <label class="radio-option">
-            <input type="radio" name="displayMode" value="separate" checked>
+            <input type="radio" name="displayMode" value="separate">
             <span class="radio-dot" aria-hidden="true"></span>
             <span>分開顯示</span>
           </label>
@@ -38,7 +38,7 @@
             <span>直接標注倉頡</span>
           </label>
           <label class="radio-option">
-            <input type="radio" name="displayMode" value="ruby-both">
+            <input type="radio" name="displayMode" value="ruby-both" checked>
             <span class="radio-dot" aria-hidden="true"></span>
             <span>雙行標注</span>
           </label>
@@ -68,13 +68,13 @@
             id="cantonese-input"
             class="surface-box input-textarea"
             rows="3"
-            placeholder="輸入或貼上中文／粵語文字，例如：香港早晨，食咗飯未？"
+            placeholder="輸入或貼上中文／粵語文字，例如：知止繼而有定"
             spellcheck="false"
             autofocus></textarea>
         </div>
 
         <!-- Inline Ruby Output Panel (shown in ruby-* modes) -->
-        <div id="ruby-section" class="field-section ruby-section hidden">
+        <div id="ruby-section" class="field-section ruby-section">
           <div class="field-header">
             <span class="field-label" id="ruby-section-title">標注預覽</span>
             <button type="button" class="copy-btn" data-copy-target="ruby" data-tip="已複製！">
@@ -92,23 +92,15 @@
               <span class="toggle-track" aria-hidden="true"></span>
               <span>顯示調形</span>
             </label>
-            <label class="checkbox-label hidden" id="ruby-sucheng-wrap">
+            <label class="checkbox-label" id="ruby-sucheng-wrap">
               <input type="checkbox" id="ruby-sucheng-toggle" class="accent-checkbox">
               <span>使用速成碼</span>
-            </label>
-            <label class="checkbox-label hidden" id="ruby-cj-chi-wrap">
-              <input type="checkbox" id="ruby-cj-chi-toggle" class="accent-checkbox">
-              <span>倉頡字母</span>
-            </label>
-            <label class="checkbox-label hidden" id="ruby-cj-eng-wrap">
-              <input type="checkbox" id="ruby-cj-eng-toggle" class="accent-checkbox">
-              <span>英文字母</span>
             </label>
           </div>
         </div>
 
         <!-- Separate Mode Outputs -->
-        <div id="separate-outputs" class="view-stack">
+        <div id="separate-outputs" class="view-stack hidden">
           <!-- Output 1: Jyutping -->
           <div class="field-section">
             <div class="field-header">
@@ -162,14 +154,6 @@
               <label class="checkbox-label">
                 <input type="checkbox" id="use-sucheng" class="accent-checkbox">
                 <span>使用速成碼 (Quick)</span>
-              </label>
-              <label class="checkbox-label">
-                <input type="checkbox" id="show-chi" class="accent-checkbox" checked>
-                <span>顯示倉頡字母</span>
-              </label>
-              <label class="checkbox-label">
-                <input type="checkbox" id="show-eng" class="accent-checkbox" checked>
-                <span>顯示英文字母</span>
               </label>
               <label class="checkbox-label">
                 <input type="checkbox" id="show-card-jyutping" class="accent-checkbox" checked>

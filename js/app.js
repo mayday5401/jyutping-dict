@@ -35,11 +35,9 @@
 
   // State
   const state = {
-    displayMode: loadStr("displayMode", "separate"),
+    displayMode: loadStr("displayMode", "ruby-both"),
     pingyamOpen: false,
     useSucheng: loadBool("useSucheng", false),
-    showChi: loadBool("showChi", true),
-    showEng: loadBool("showEng", true),
     showCardJyutping: loadBool("showCardJyutping", true),
     showToneContours: loadBool("showToneContours", false),
     outputScheme: Number(loadStr("outputScheme", "6")),
@@ -73,10 +71,6 @@
     rubyToneToggle: document.getElementById("ruby-tone-toggle"),
     rubySuchengWrap: document.getElementById("ruby-sucheng-wrap"),
     rubySuchengToggle: document.getElementById("ruby-sucheng-toggle"),
-    rubyCjChiWrap: document.getElementById("ruby-cj-chi-wrap"),
-    rubyCjChiToggle: document.getElementById("ruby-cj-chi-toggle"),
-    rubyCjEngWrap: document.getElementById("ruby-cj-eng-wrap"),
-    rubyCjEngToggle: document.getElementById("ruby-cj-eng-toggle"),
 
     outputSchemeSelect: document.getElementById("output-scheme-select"),
     jyutpingOutput: document.getElementById("jyutping-output"),
@@ -85,8 +79,6 @@
     schemeNote: document.getElementById("scheme-note"),
 
     useSucheng: document.getElementById("use-sucheng"),
-    showChi: document.getElementById("show-chi"),
-    showEng: document.getElementById("show-eng"),
     showCardJyutping: document.getElementById("show-card-jyutping"),
     cangjieOutput: document.getElementById("cangjie-output"),
 
@@ -125,12 +117,6 @@
     el.useSucheng.checked = state.useSucheng;
     el.rubySuchengToggle.checked = state.useSucheng;
 
-    el.showChi.checked = state.showChi;
-    el.rubyCjChiToggle.checked = state.showChi;
-
-    el.showEng.checked = state.showEng;
-    el.rubyCjEngToggle.checked = state.showEng;
-
     el.showCardJyutping.checked = state.showCardJyutping;
 
     el.toneContourToggle.checked = state.showToneContours;
@@ -165,10 +151,7 @@
   }
 
   function buildCangjieTextCode(entry) {
-    const parts = [];
-    if (state.showChi) parts.push(entry.activeChi);
-    if (state.showEng) parts.push(entry.activeEng);
-    return parts.join(" ");
+    return entry.activeChi || "";
   }
 
   function renderSeparateMode(text) {
@@ -213,10 +196,7 @@
         jp && schemeId !== 6 ? window.PingyamEngine.convertJyutpingToken(jp, schemeId) : jp;
 
       if (cj) {
-        const chiPart = state.showChi ? cj.activeChi : "";
-        const engPart = state.showEng ? cj.activeEng : "";
-        const codeStr = [chiPart, engPart ? `(${engPart})` : ""].filter(Boolean).join("");
-        cjLines.push(`${ch}:${codeStr || "-"}`);
+        cjLines.push(`${ch}:${cj.activeChi}`);
       }
 
       const card = document.createElement("button");
@@ -240,18 +220,10 @@
       }
 
       if (cj) {
-        if (state.showChi) {
-          const chiEl = document.createElement("span");
-          chiEl.className = "char-card-cj-chi";
-          chiEl.textContent = cj.activeChi;
-          card.appendChild(chiEl);
-        }
-        if (state.showEng) {
-          const engEl = document.createElement("span");
-          engEl.className = "char-card-cj-eng";
-          engEl.textContent = cj.activeEng;
-          card.appendChild(engEl);
-        }
+        const chiEl = document.createElement("span");
+        chiEl.className = "char-card-cj-chi";
+        chiEl.textContent = cj.activeChi;
+        card.appendChild(chiEl);
       } else {
         const naEl = document.createElement("span");
         naEl.className = "char-card-na";
@@ -291,8 +263,6 @@
     // Update sub-controls visibility
     el.rubyToneWrap.classList.toggle("hidden", isCj);
     el.rubySuchengWrap.classList.toggle("hidden", isJp);
-    el.rubyCjChiWrap.classList.toggle("hidden", isJp);
-    el.rubyCjEngWrap.classList.toggle("hidden", isJp);
 
     if (isJp) el.rubySectionTitle.textContent = "直接標注粵拼";
     else if (isCj) el.rubySectionTitle.textContent = "直接標注倉頡／速成碼";
@@ -595,13 +565,13 @@
     cjChips.className = "modal-chips";
     if (cj) {
       const items = [
-        { label: `倉頡：${cj.cangjieChi} (${cj.cangjieEng})`, copy: cj.cangjieEng },
-        { label: `速成：${cj.suchengChi} (${cj.suchengEng})`, copy: cj.suchengEng }
+        { label: `倉頡：${cj.cangjieChi}`, copy: cj.cangjieChi },
+        { label: `速成：${cj.suchengChi}`, copy: cj.suchengChi }
       ];
       for (const item of items) {
         const chip = document.createElement("button");
         chip.type = "button";
-        chip.className = "modal-chip modal-chip-mono";
+        chip.className = "modal-chip";
         chip.textContent = item.label;
         chip.addEventListener("click", () => {
           copyToClipboard(item.copy, null);
@@ -696,26 +666,6 @@
     el.useSucheng.addEventListener("change", (e) => onSuchengChange(e.target.checked));
     el.rubySuchengToggle.addEventListener("change", (e) => onSuchengChange(e.target.checked));
 
-    const onChiChange = (checked) => {
-      state.showChi = checked;
-      savePref("showChi", checked);
-      el.showChi.checked = checked;
-      el.rubyCjChiToggle.checked = checked;
-      updateLookupView();
-    };
-    el.showChi.addEventListener("change", (e) => onChiChange(e.target.checked));
-    el.rubyCjChiToggle.addEventListener("change", (e) => onChiChange(e.target.checked));
-
-    const onEngChange = (checked) => {
-      state.showEng = checked;
-      savePref("showEng", checked);
-      el.showEng.checked = checked;
-      el.rubyCjEngToggle.checked = checked;
-      updateLookupView();
-    };
-    el.showEng.addEventListener("change", (e) => onEngChange(e.target.checked));
-    el.rubyCjEngToggle.addEventListener("change", (e) => onEngChange(e.target.checked));
-
     el.showCardJyutping.addEventListener("change", (e) => {
       state.showCardJyutping = e.target.checked;
       savePref("showCardJyutping", state.showCardJyutping);
@@ -790,7 +740,7 @@
   function init() {
     syncControlsFromState();
     bindEvents();
-    el.input.value = "香港早晨，食咗飯未？";
+    el.input.value = "知止繼而有定";
     updateLookupView();
   }
 
