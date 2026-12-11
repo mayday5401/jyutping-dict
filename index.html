@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-HK" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>粵拼及倉頡查字器｜Jyutping &amp; Cangjie Lookup</title>
+  <meta name="description" content="免費開源粵拼（Jyutping）、國際音標（IPA）及倉頡／速成碼網上查字與粵語拼音互轉工具，支援 Dark Mode，純靜態前端可直接部署至 GitHub Pages。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131c2e'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='34' font-family='sans-serif' font-weight='700' fill='%232dd4bf'%3E粵%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+HK:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page-main">
+    <section class="converter-card" aria-label="粵拼及倉頡查字器">
+      <header class="card-header">
+        <h1 class="card-title">粵拼及倉頡查字器</h1>
+        <p class="card-subtitle">即時查詢漢字粵語拼音、國際音標（IPA）與倉頡／速成碼</p>
+      </header>
+
+      <!-- Top controls row: display modes on left, Pingyam converter toggle on right -->
+      <div class="controls-bar">
+        <div class="mode-radios" role="radiogroup" aria-label="顯示模式" id="lookup-mode-group">
+          <label class="radio-option">
+            <input type="radio" name="displayMode" value="separate" checked>
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span>分開顯示</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="displayMode" value="ruby-jyutping">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span>直接標注粵拼</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="displayMode" value="ruby-cangjie">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span>直接標注倉頡</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="displayMode" value="ruby-both">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <span>雙行標注</span>
+          </label>
+        </div>
+
+        <button type="button" id="toggle-pingyam-btn" class="pill-btn" aria-pressed="false">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 16V4m0 0L3 8m4-4l4 4"/>
+            <path d="M17 8v12m0 0l4-4m-4 4l-4-4"/>
+          </svg>
+          <span id="toggle-pingyam-label">拼音互轉</span>
+        </button>
+      </div>
+
+      <!-- ==================== LOOKUP VIEW ==================== -->
+      <div id="lookup-view" class="view-stack">
+        <!-- Input Box -->
+        <div class="field-section">
+          <div class="field-header">
+            <label for="cantonese-input" class="field-label">輸入漢字／粵文</label>
+            <div class="field-actions">
+              <button type="button" id="sample-btn" class="ghost-btn" title="填入範例句子">試吓範例</button>
+              <button type="button" id="clear-btn" class="clear-btn hidden" title="清除輸入內容">清除</button>
+            </div>
+          </div>
+          <textarea
+            id="cantonese-input"
+            class="surface-box input-textarea"
+            rows="3"
+            placeholder="輸入或貼上中文／粵語文字，例如：香港早晨，食咗飯未？"
+            spellcheck="false"
+            autofocus></textarea>
+        </div>
+
+        <!-- Inline Ruby Output Panel (shown in ruby-* modes) -->
+        <div id="ruby-section" class="field-section ruby-section hidden">
+          <div class="field-header">
+            <span class="field-label" id="ruby-section-title">標注預覽</span>
+            <button type="button" class="copy-btn" data-copy-target="ruby" data-tip="已複製！">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>複製至剪貼簿</span>
+            </button>
+          </div>
+          <div id="ruby-output" class="surface-box ruby-output" aria-live="polite"></div>
+          <div class="sub-controls" id="ruby-sub-controls">
+            <label class="toggle-label" id="ruby-tone-toggle-wrap">
+              <input type="checkbox" id="ruby-tone-toggle" class="toggle-switch">
+              <span class="toggle-track" aria-hidden="true"></span>
+              <span>顯示調形</span>
+            </label>
+            <label class="checkbox-label hidden" id="ruby-sucheng-wrap">
+              <input type="checkbox" id="ruby-sucheng-toggle" class="accent-checkbox">
+              <span>使用速成碼</span>
+            </label>
+            <label class="checkbox-label hidden" id="ruby-cj-chi-wrap">
+              <input type="checkbox" id="ruby-cj-chi-toggle" class="accent-checkbox">
+              <span>倉頡字母</span>
+            </label>
+            <label class="checkbox-label hidden" id="ruby-cj-eng-wrap">
+              <input type="checkbox" id="ruby-cj-eng-toggle" class="accent-checkbox">
+              <span>英文字母</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Separate Mode Outputs -->
+        <div id="separate-outputs" class="view-stack">
+          <!-- Output 1: Jyutping -->
+          <div class="field-section">
+            <div class="field-header">
+              <div class="label-with-select">
+                <label for="jyutping-output" class="field-label">輸出粵拼</label>
+                <select id="output-scheme-select" class="compact-select" aria-label="選擇拼音方案">
+                  <option value="6" selected>粵拼 (Jyutping)</option>
+                  <option value="0">耶魯拼音（數字）</option>
+                  <option value="1">耶魯拼音（調符）</option>
+                  <option value="2">教院拼音</option>
+                  <option value="3">黃錫凌（數字）</option>
+                  <option value="4">黃錫凌（調符）</option>
+                  <option value="7">廣州拼音</option>
+                  <option value="8">劉錫祥</option>
+                  <option value="9">粵語拼音字（數字）</option>
+                  <option value="10">粵語拼音字（調符）</option>
+                </select>
+              </div>
+              <button type="button" class="copy-btn" data-copy-target="jyutping" data-tip="已複製！">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span>複製至剪貼簿</span>
+              </button>
+            </div>
+            <output id="jyutping-output" class="surface-box text-output" for="cantonese-input"></output>
+            <div class="sub-controls">
+              <label class="toggle-label" id="tone-contour-label">
+                <input type="checkbox" id="tone-contour-toggle" class="toggle-switch">
+                <span class="toggle-track" aria-hidden="true"></span>
+                <span>顯示調形</span>
+              </label>
+              <span class="hint-text" id="scheme-note"></span>
+            </div>
+          </div>
+
+          <!-- Output 2: Cangjie / Sucheng Cards -->
+          <div class="field-section">
+            <div class="field-header">
+              <span class="field-label">輸出倉頡／速成碼</span>
+              <button type="button" class="copy-btn" data-copy-target="cangjie" data-tip="已複製！">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span>複製至剪貼簿</span>
+              </button>
+            </div>
+            <div class="cj-options-bar">
+              <label class="checkbox-label">
+                <input type="checkbox" id="use-sucheng" class="accent-checkbox">
+                <span>使用速成碼 (Quick)</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="show-chi" class="accent-checkbox" checked>
+                <span>顯示倉頡字母</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="show-eng" class="accent-checkbox" checked>
+                <span>顯示英文字母</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="show-card-jyutping" class="accent-checkbox" checked>
+                <span>字卡顯示粵拼</span>
+              </label>
+            </div>
+            <div id="cangjie-output" class="surface-box cangjie-grid-box" aria-live="polite"></div>
+            <p class="helper-caption">點擊任意字卡可查看該字完整多音字讀音、倉頡／速成拆碼及國際音標</p>
+          </div>
+
+          <!-- Output 3: IPA -->
+          <div class="field-section">
+            <div class="field-header">
+              <label for="ipa-output" class="field-label">輸出國際音標（IPA）</label>
+              <button type="button" class="copy-btn" data-copy-target="ipa" data-tip="已複製！">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span>複製至剪貼簿</span>
+              </button>
+            </div>
+            <output id="ipa-output" class="surface-box text-output ipa-output" for="cantonese-input"></output>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PINGYAM ROMANIZATION CONVERTER VIEW ==================== -->
+      <div id="pingyam-view" class="view-stack hidden" aria-hidden="true">
+        <div class="field-section">
+          <div class="field-header">
+            <label for="pingyam-input" class="field-label">輸入粵語拼音</label>
+            <div class="field-actions">
+              <button type="button" id="import-jyutping-btn" class="ghost-btn" title="匯入查字器的粵拼結果">匯入上方粵拼</button>
+              <button type="button" id="pingyam-sample-btn" class="ghost-btn">範例</button>
+              <button type="button" id="pingyam-clear-btn" class="ghost-btn">清除</button>
+            </div>
+          </div>
+          <textarea
+            id="pingyam-input"
+            class="surface-box input-textarea"
+            rows="4"
+            placeholder="輸入粵語拼音音節，例如：hoeng1 gong2 zou2 san4, sik6 zo2 faan6 mei6?"
+            spellcheck="false"></textarea>
+        </div>
+
+        <div class="pingyam-controls">
+          <div class="scheme-col">
+            <label for="from-scheme" class="field-label-sm">原文方案</label>
+            <select id="from-scheme" class="scheme-select">
+              <option value="0">耶魯拼音（數字）</option>
+              <option value="1">耶魯拼音（調符）</option>
+              <option value="2">教院拼音</option>
+              <option value="3">黃錫凌（數字）</option>
+              <option value="4">黃錫凌（調符）</option>
+              <option value="5">國際音標（IPA）</option>
+              <option value="6" selected>粵拼（Jyutping）</option>
+              <option value="7">廣州拼音</option>
+              <option value="8">劉錫祥</option>
+              <option value="9">粵語拼音字（數字）</option>
+              <option value="10">粵語拼音字（調符）</option>
+            </select>
+          </div>
+
+          <button type="button" id="swap-scheme-btn" class="swap-btn" title="對調轉換方向" aria-label="對調轉換方向">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 16V4m0 0L3 8m4-4l4 4"/>
+              <path d="M17 8v12m0 0l4-4m-4 4l-4-4"/>
+            </svg>
+          </button>
+
+          <div class="scheme-col">
+            <label for="to-scheme" class="field-label-sm">轉成方案</label>
+            <select id="to-scheme" class="scheme-select">
+              <option value="0">耶魯拼音（數字）</option>
+              <option value="1" selected>耶魯拼音（調符）</option>
+              <option value="2">教院拼音</option>
+              <option value="3">黃錫凌（數字）</option>
+              <option value="4">黃錫凌（調符）</option>
+              <option value="5">國際音標（IPA）</option>
+              <option value="6">粵拼（Jyutping）</option>
+              <option value="7">廣州拼音</option>
+              <option value="8">劉錫祥</option>
+              <option value="9">粵語拼音字（數字）</option>
+              <option value="10">粵語拼音字（調符）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-section">
+          <div class="field-header">
+            <label for="pingyam-output" class="field-label">轉換結果</label>
+            <button type="button" class="copy-btn" data-copy-target="pingyam" data-tip="已複製！">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>複製至剪貼簿</span>
+            </button>
+          </div>
+          <output id="pingyam-output" class="surface-box text-output" for="pingyam-input"></output>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Character Detail Modal -->
+  <div id="char-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-char-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div class="modal-char-badge" id="modal-char-title">字</div>
+        <div class="modal-char-meta">
+          <span class="modal-unicode" id="modal-unicode">U+5B57</span>
+          <span class="modal-hint">點擊任意代碼可複製</span>
+        </div>
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Footer matching jyutping.net/converter structure in dark mode -->
+  <footer class="page-footer">
+    <div class="footer-row">
+      <span>粵拼詞庫：<a href="https://github.com/CanCLID/ToJyutping" target="_blank" rel="noopener noreferrer">CanCLID/ToJyutping</a></span>
+      <span>粵語拼音互轉：<a href="https://github.com/dohliam/pingyam-js" target="_blank" rel="noopener noreferrer">dohliam/pingyam-js</a> · <a href="https://github.com/kfcd/pingyam" target="_blank" rel="noopener noreferrer">kfcd/pingyam</a></span>
+      <span>倉頡／速成參考：<a href="https://github.com/kennethkn/cangjie-sucheng-lookup" target="_blank" rel="noopener noreferrer">cangjie-sucheng-lookup</a> · <a href="https://unicode.org/charts/unihan.html" target="_blank" rel="noopener noreferrer">Unihan</a></span>
+    </div>
+    <div class="footer-row footer-row-secondary">
+      <span>版面設計參考（Dark Mode）：<a href="https://jyutping.net/converter" target="_blank" rel="noopener noreferrer">jyutping.net/converter</a></span>
+      <span>粵拼參考網：<a href="https://jyutping.org/jyutping" target="_blank" rel="noopener noreferrer">jyutping.org/jyutping</a></span>
+    </div>
+  </footer>
+
+  <!-- Static data scripts (work on GitHub Pages AND offline file://) -->
+  <script defer src="data/jyutping-trie.js"></script>
+  <script defer src="data/cangjie-data.js"></script>
+  <script defer src="data/pingyam-data.js"></script>
+  <script defer src="js/jyutping.js"></script>
+  <script defer src="js/cangjie.js"></script>
+  <script defer src="js/pingyam.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
