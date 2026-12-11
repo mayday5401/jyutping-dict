@@ -20,22 +20,6 @@
   - 支援耶魯拼音（數字／調符）、教院拼音、黃錫凌（數字／調符）、國際音標（IPA）、粵拼（Jyutping）、廣州拼音、劉錫祥、粵語拼音字（數字／調符）之間的雙向即時轉換。
   - 支援一鍵匯入查字器的粵拼結果作進一步方案轉換。
 
-## 手動部署到 GitHub Pages 步驟
-
-1. 在 GitHub 建立一個新的 Repository（例如 `jyutping-cangjie-lookup`）。
-2. 將本資料夾內的所有檔案推送到該 Repository 的 `main` 分支：
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: Jyutping & Cangjie Lookup"
-   git branch -M main
-   git remote add origin https://github.com/<你的用戶名>/<你的Repo名稱>.git
-   git push -u origin main
-   ```
-3. 打開 GitHub Repository 的 **Settings → Pages**。
-4. 在 **Build and deployment → Source** 選擇 **Deploy from a branch**。
-5. Branch 選擇 **`main`**、資料夾選擇 **`/ (root)`**，然後按 **Save**。
-6. 等待約 1–2 分鐘，即可透過 `https://<你的用戶名>.github.io/<你的Repo名稱>/` 使用。
 
 ## 參考資料與開源鳴謝
 
