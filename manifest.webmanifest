@@ -1,0 +1,26 @@
+{
+  "name": "粵拼及倉頡查字器｜Jyutping & Cangjie Lookup",
+  "short_name": "粵拼倉頡",
+  "description": "離線可用的粵語拼音（Jyutping）、國際音標（IPA）、倉頡／速成碼查詢及粵語拼音互轉工具。",
+  "lang": "zh-HK",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1120",
+  "theme_color": "#131c2e",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

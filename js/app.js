@@ -35,7 +35,7 @@
 
   // State
   const state = {
-    displayMode: loadStr("displayMode", "ruby-both"),
+    displayMode: "ruby-both",
     pingyamOpen: false,
     useSucheng: loadBool("useSucheng", false),
     showCardJyutping: loadBool("showCardJyutping", true),
@@ -266,7 +266,7 @@
 
     if (isJp) el.rubySectionTitle.textContent = "直接標注粵拼";
     else if (isCj) el.rubySectionTitle.textContent = "直接標注倉頡／速成碼";
-    else el.rubySectionTitle.textContent = "雙行標注（粵拼＋倉頡）";
+    else el.rubySectionTitle.textContent = "雙語標注（粵拼＋倉頡）";
 
     el.rubyOutput.classList.toggle("dual-ruby", isBoth);
 
@@ -603,7 +603,6 @@
       const target = e.target;
       if (target && target.name === "displayMode") {
         state.displayMode = target.value;
-        savePref("displayMode", state.displayMode);
         updateLookupView();
       }
     });
@@ -737,12 +736,32 @@
     });
   }
 
+  function registerServiceWorker() {
+    if (
+      "serviceWorker" in navigator &&
+      (location.protocol === "https:" || location.protocol === "http:")
+    ) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {
+          // Ignore registration errors in restricted contexts
+        });
+      });
+    }
+  }
+
   function init() {
+    try {
+      localStorage.removeItem("displayMode");
+    } catch {
+      // ignore storage errors
+    }
     syncControlsFromState();
     bindEvents();
     el.input.value = "知止繼而有定";
     updateLookupView();
   }
+
+  registerServiceWorker();
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

@@ -4,11 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>粵拼及倉頡查字器｜Jyutping &amp; Cangjie Lookup</title>
-  <meta name="description" content="免費開源粵拼（Jyutping）、國際音標（IPA）及倉頡／速成碼網上查字與粵語拼音互轉工具，支援 Dark Mode，純靜態前端可直接部署至 GitHub Pages。">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131c2e'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='34' font-family='sans-serif' font-weight='700' fill='%232dd4bf'%3E粵%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+HK:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="免費開源粵拼（Jyutping）、國際音標（IPA）及倉頡／速成碼網上查字與粵語拼音互轉工具，支援 Dark Mode 與離線 PWA，純靜態前端可直接部署至 GitHub Pages。">
+  <meta name="theme-color" content="#131c2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="粵拼倉頡">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -16,7 +19,6 @@
     <section class="converter-card" aria-label="粵拼及倉頡查字器">
       <header class="card-header">
         <h1 class="card-title">粵拼及倉頡查字器</h1>
-        <p class="card-subtitle">即時查詢漢字粵語拼音、國際音標（IPA）與倉頡／速成碼</p>
       </header>
 
       <!-- Top controls row: display modes on left, Pingyam converter toggle on right -->
@@ -40,7 +42,7 @@
           <label class="radio-option">
             <input type="radio" name="displayMode" value="ruby-both" checked>
             <span class="radio-dot" aria-hidden="true"></span>
-            <span>雙行標注</span>
+            <span>雙語標注</span>
           </label>
         </div>
 
