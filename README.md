@@ -1,6 +1,7 @@
 # 粵拼及倉頡查字器（Jyutping & Cangjie Lookup）
 
 一個純靜態前端（Zero-Build HTML / CSS / JavaScript）的**粵語拼音（Jyutping）、國際音標（IPA）、倉頡／速成碼查詢及粵語拼音方案互轉**網頁工具，採用 Dark Mode 設計，可直接上傳至 GitHub 並透過 **GitHub Pages** 託管。
+GitHub Page Link: https://mayday5401.github.io/jyutping-dict/
 
 ## 主要功能
 
