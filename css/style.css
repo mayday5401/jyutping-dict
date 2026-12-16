@@ -7,6 +7,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: dark;
   --bg-canvas: #0b1120;
   --bg-card: #131c2e;
   --bg-footer: #0f172a;
@@ -18,16 +19,16 @@
   --text-primary: #f1f5f9;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
-  --accent-teal: #2dd4bf;
-  --accent-teal-dim: rgba(45, 212, 191, 0.16);
-  --accent-emerald: #10b981;
-  --accent-emerald-hover: #059669;
-  --accent-cyan: #67e8f9;
-  --accent-sky: #38bdf8;
-  --accent-amber: #fbbf24;
-  --accent-danger: #f87171;
-  --accent-danger-bg: rgba(248, 113, 113, 0.1);
-  --accent-info-bg: rgba(56, 189, 248, 0.12);
+  --accent-teal: #598493;
+  --accent-teal-dim: rgba(89, 132, 147, 0.22);
+  --accent-emerald: #4b7482;
+  --accent-emerald-hover: #598493;
+  --accent-cyan: #94bcc9;
+  --accent-sky: #7aa3b5;
+  --accent-amber: #ccb4a4;
+  --accent-danger: #c77d7d;
+  --accent-danger-bg: rgba(199, 125, 125, 0.12);
+  --accent-info-bg: rgba(89, 132, 147, 0.16);
   --radius-card: 0.5rem;
   --radius-box: 0.5rem;
   --radius-sm: 0.375rem;
@@ -199,19 +200,19 @@ body {
 }
 
 .radio-option input[type="radio"]:focus-visible + .radio-dot {
-  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.3);
+  box-shadow: 0 0 0 3px rgba(89, 132, 147, 0.35);
 }
 
-/* Top-right pill button (emerald/teal accent like jyutping.net's btn-secondary) */
+/* Top-right pill button (solid muted slate-teal) */
 .pill-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
   padding: 0.375rem 0.85rem;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(16, 185, 129, 0.45);
+  border: 1px solid rgba(148, 188, 201, 0.35);
   background-color: var(--accent-emerald);
-  color: #032016;
+  color: #f8fafc;
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
@@ -221,7 +222,7 @@ body {
 }
 
 .pill-btn:hover {
-  background-color: #34d399;
+  background-color: var(--accent-emerald-hover);
 }
 
 .pill-btn:active {
@@ -230,7 +231,7 @@ body {
 
 .pill-btn[aria-pressed="true"] {
   background-color: var(--bg-elevated);
-  color: var(--accent-teal);
+  color: var(--accent-cyan);
   border-color: var(--accent-teal);
 }
 
@@ -308,7 +309,7 @@ body {
 .clear-btn {
   padding: 0.25rem 0.65rem;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(248, 113, 113, 0.45);
+  border: 1px solid rgba(199, 125, 125, 0.45);
   background-color: var(--accent-danger-bg);
   color: var(--accent-danger);
   font-family: inherit;
@@ -320,13 +321,7 @@ body {
 
 .clear-btn:hover {
   border-color: var(--accent-danger);
-  background-color: rgba(248, 113, 113, 0.18);
-}
-
-.clear-btn.undo-state {
-  border-color: rgba(56, 189, 248, 0.55);
-  background-color: var(--accent-info-bg);
-  color: var(--accent-sky);
+  background-color: rgba(199, 125, 125, 0.2);
 }
 
 /* Copy button + tooltip */
@@ -362,7 +357,7 @@ body {
   padding: 0.2rem 0.55rem;
   border-radius: 0.25rem;
   background-color: var(--accent-emerald);
-  color: #032016;
+  color: #f8fafc;
   font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
@@ -397,7 +392,7 @@ body {
 .input-textarea:focus {
   outline: none;
   border-color: var(--accent-sky);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+  box-shadow: 0 0 0 2px rgba(89, 132, 147, 0.35);
 }
 
 .text-output {
@@ -505,11 +500,11 @@ body {
 
 .toggle-switch:checked + .toggle-track::after {
   transform: translateX(0.875rem);
-  background-color: #042f2e;
+  background-color: #f8fafc;
 }
 
 .toggle-switch:focus-visible + .toggle-track {
-  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.3);
+  box-shadow: 0 0 0 3px rgba(89, 132, 147, 0.35);
 }
 
 .hint-text,
@@ -604,7 +599,7 @@ body {
 .char-card:focus-visible {
   outline: none;
   border-color: var(--accent-sky);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+  box-shadow: 0 0 0 2px rgba(89, 132, 147, 0.35);
 }
 
 .char-card-glyph {
@@ -618,7 +613,7 @@ body {
   font-size: 0.72rem;
   font-weight: 500;
   color: var(--accent-cyan);
-  background-color: rgba(45, 212, 191, 0.1);
+  background-color: rgba(89, 132, 147, 0.16);
   border-radius: 9999px;
   padding: 0.05rem 0.4rem;
   line-height: 1.35;
@@ -657,12 +652,6 @@ body {
 
 .ruby-output.dual-ruby {
   line-height: 3.1;
-}
-
-.ruby-output:empty::before {
-  content: "輸入文字後將直接標注於上方…";
-  color: #475569;
-  font-size: 1rem;
 }
 
 .ruby-output ruby {
@@ -885,7 +874,7 @@ body {
 }
 
 .modal-chip.is-primary {
-  border-color: rgba(45, 212, 191, 0.5);
+  border-color: rgba(89, 132, 147, 0.55);
   color: var(--accent-cyan);
 }
 

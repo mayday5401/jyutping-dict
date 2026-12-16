@@ -32,12 +32,12 @@
           <label class="radio-option">
             <input type="radio" name="displayMode" value="ruby-jyutping">
             <span class="radio-dot" aria-hidden="true"></span>
-            <span>直接標注粵拼</span>
+            <span>標注粵拼</span>
           </label>
           <label class="radio-option">
             <input type="radio" name="displayMode" value="ruby-cangjie">
             <span class="radio-dot" aria-hidden="true"></span>
-            <span>直接標注倉頡</span>
+            <span>標注倉頡碼</span>
           </label>
           <label class="radio-option">
             <input type="radio" name="displayMode" value="ruby-both" checked>
@@ -60,17 +60,17 @@
         <!-- Input Box -->
         <div class="field-section">
           <div class="field-header">
-            <label for="cantonese-input" class="field-label">輸入漢字／粵文</label>
+            <label for="cantonese-input" class="field-label">輸入文字</label>
             <div class="field-actions">
-              <button type="button" id="sample-btn" class="ghost-btn" title="填入範例句子">試吓範例</button>
-              <button type="button" id="clear-btn" class="clear-btn hidden" title="清除輸入內容">清除</button>
+              <button type="button" id="sample-btn" class="ghost-btn" title="隨機填入常見中文字">試吓範例</button>
+              <button type="button" id="clear-btn" class="clear-btn" title="清除輸入內容">清除</button>
             </div>
           </div>
           <textarea
             id="cantonese-input"
             class="surface-box input-textarea"
             rows="3"
-            placeholder="輸入或貼上中文／粵語文字，例如：知止繼而有定"
+            placeholder="輸入或貼上..."
             spellcheck="false"
             autofocus></textarea>
         </div>
@@ -96,7 +96,7 @@
             </label>
             <label class="checkbox-label" id="ruby-sucheng-wrap">
               <input type="checkbox" id="ruby-sucheng-toggle" class="accent-checkbox">
-              <span>使用速成碼</span>
+              <span>速成碼</span>
             </label>
           </div>
         </div>
@@ -155,7 +155,7 @@
             <div class="cj-options-bar">
               <label class="checkbox-label">
                 <input type="checkbox" id="use-sucheng" class="accent-checkbox">
-                <span>使用速成碼 (Quick)</span>
+                <span>速成碼</span>
               </label>
               <label class="checkbox-label">
                 <input type="checkbox" id="show-card-jyutping" class="accent-checkbox" checked>

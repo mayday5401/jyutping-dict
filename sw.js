@@ -1,4 +1,4 @@
-const CACHE_NAME = "jyutping-cangjie-v3";
+const CACHE_NAME = "jyutping-cangjie-v8";
 
 const PRECACHE_ASSETS = [
   "./",

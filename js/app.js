@@ -3,8 +3,21 @@
 (function () {
   "use strict";
 
-  const SAMPLE_TEXT = "香港早晨，食咗飯未？銀行行街寫字好方便！";
+  const COMMON_SAMPLE_CHARS = [
+    "港", "早", "食", "飲", "茶", "家", "愛", "笑", "聽", "講",
+    "寫", "讀", "學", "行", "走", "看", "想", "做", "去", "來",
+    "時", "間", "天", "氣", "風", "雨", "山", "水", "花", "樹",
+    "書", "筆", "燈", "門", "窗", "路", "車", "船", "心", "手",
+    "眼", "耳", "口", "人", "友", "樂", "和", "安", "康", "福",
+    "春", "夏", "秋", "冬", "月", "星", "雲", "海", "鳥", "魚"
+  ];
   const PINGYAM_SAMPLE = "hoeng1 gong2 zou2 san4, sik6 zo2 faan6 mei6?";
+
+  function pickRandomSampleChar(currentValue) {
+    const candidates = COMMON_SAMPLE_CHARS.filter((ch) => ch !== currentValue);
+    const pool = candidates.length > 0 ? candidates : COMMON_SAMPLE_CHARS;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
 
   // Safe localStorage helpers
   function loadBool(key, defaultVal) {
@@ -41,10 +54,6 @@
     showCardJyutping: loadBool("showCardJyutping", true),
     showToneContours: loadBool("showToneContours", false),
     outputScheme: Number(loadStr("outputScheme", "6")),
-    oldText: "",
-    undoTimerId: null,
-    undoCountdown: 5,
-    isUndoState: false,
     lastPlainJyutping: "",
     lastRubyCopyText: "",
     lastCangjieCopyText: "",
@@ -126,15 +135,6 @@
 
     el.fromScheme.value = loadStr("pingyamFrom", "6");
     el.toScheme.value = loadStr("pingyamTo", "1");
-  }
-
-  function updateClearButtonVisibility() {
-    const hasText = el.input.value.length > 0;
-    if (!hasText && !state.isUndoState) {
-      el.clearBtn.classList.add("hidden");
-    } else {
-      el.clearBtn.classList.remove("hidden");
-    }
   }
 
   function formatDisplayJyutping(text, schemeId) {
@@ -264,9 +264,9 @@
     el.rubyToneWrap.classList.toggle("hidden", isCj);
     el.rubySuchengWrap.classList.toggle("hidden", isJp);
 
-    if (isJp) el.rubySectionTitle.textContent = "直接標注粵拼";
-    else if (isCj) el.rubySectionTitle.textContent = "直接標注倉頡／速成碼";
-    else el.rubySectionTitle.textContent = "雙語標注（粵拼＋倉頡）";
+    if (isJp) el.rubySectionTitle.textContent = "標注粵拼";
+    else if (isCj) el.rubySectionTitle.textContent = "標注倉頡碼";
+    else el.rubySectionTitle.textContent = "雙語標注";
 
     el.rubyOutput.classList.toggle("dual-ruby", isBoth);
 
@@ -347,7 +347,6 @@
 
   function updateLookupView() {
     const text = el.input.value;
-    updateClearButtonVisibility();
 
     const isSeparate = state.displayMode === "separate";
     el.separateOutputs.classList.toggle("hidden", !isSeparate);
@@ -389,50 +388,10 @@
     }
   }
 
-  // Clear + 5-second Undo (inspired by kennethkn/cangjie-sucheng-lookup)
-  function stopUndoTimer() {
-    if (state.undoTimerId !== null) {
-      clearInterval(state.undoTimerId);
-      state.undoTimerId = null;
-    }
-  }
-
   function handleClearClick() {
-    if (state.isUndoState) {
-      stopUndoTimer();
-      state.isUndoState = false;
-      state.undoCountdown = 5;
-      el.clearBtn.classList.remove("undo-state");
-      el.clearBtn.textContent = "清除";
-      el.input.value = state.oldText;
-      el.input.focus();
-      updateLookupView();
-      return;
-    }
-
-    state.oldText = el.input.value;
     el.input.value = "";
-    state.isUndoState = true;
-    state.undoCountdown = 5;
-    el.clearBtn.classList.add("undo-state");
-    el.clearBtn.textContent = `復原 (${state.undoCountdown})`;
     el.input.focus();
     updateLookupView();
-
-    stopUndoTimer();
-    state.undoTimerId = setInterval(() => {
-      state.undoCountdown -= 1;
-      if (state.undoCountdown <= 0) {
-        stopUndoTimer();
-        state.isUndoState = false;
-        state.undoCountdown = 5;
-        el.clearBtn.classList.remove("undo-state");
-        el.clearBtn.textContent = "清除";
-        updateClearButtonVisibility();
-      } else {
-        el.clearBtn.textContent = `復原 (${state.undoCountdown})`;
-      }
-    }, 1000);
   }
 
   // Clipboard copy with tooltip feedback
@@ -613,23 +572,10 @@
     });
 
     // Main input
-    el.input.addEventListener("input", () => {
-      if (state.isUndoState) {
-        stopUndoTimer();
-        state.isUndoState = false;
-        state.undoCountdown = 5;
-        el.clearBtn.classList.remove("undo-state");
-        el.clearBtn.textContent = "清除";
-      }
-      updateLookupView();
-    });
+    el.input.addEventListener("input", updateLookupView);
 
     el.sampleBtn.addEventListener("click", () => {
-      stopUndoTimer();
-      state.isUndoState = false;
-      el.clearBtn.classList.remove("undo-state");
-      el.clearBtn.textContent = "清除";
-      el.input.value = SAMPLE_TEXT;
+      el.input.value = pickRandomSampleChar(el.input.value);
       el.input.focus();
       updateLookupView();
     });
@@ -757,7 +703,7 @@
     }
     syncControlsFromState();
     bindEvents();
-    el.input.value = "知止繼而有定";
+    el.input.value = "";
     updateLookupView();
   }
 
